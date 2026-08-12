@@ -76,7 +76,7 @@
                   <div class="tips-page">
                     {{
                       t('system.screen_customization_supported', {
-                        msg: loginForm.name || 'SQLBot',
+                        msg: loginForm.name || 'ZBot',
                       })
                     }}
                   </div>
@@ -204,7 +204,7 @@
                   <div class="tips-page">
                     {{
                       t('system.screen_customization_settings', {
-                        msg: loginForm.name || 'SQLBot',
+                        msg: loginForm.name || 'ZBot',
                       })
                     }}
                   </div>
@@ -346,7 +346,7 @@ const changedItemArray = ref<ConfigItem[]>([])
 
 const loginFormRef = ref<FormInstance>()
 const defaultLoginForm = reactive<LoginForm>({
-  name: 'SQLBot',
+  name: 'ZBot',
   slogan: t('common.intelligent_questioning_platform'),
   foot: 'false',
   showSlogan: '0',
@@ -374,7 +374,7 @@ const rules = reactive<FormRules>({
 })
 
 const defaultTopForm = {
-  help: 'https://dataease.cn/sqlbot/v1/',
+  help: '',
   showDoc: '0',
   showAbout: '0',
   pc_welcome: t('embedded.i_am_sqlbot'),

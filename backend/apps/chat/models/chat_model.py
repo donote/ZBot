@@ -250,7 +250,7 @@ class AiModelQuestion(BaseModel):
     error_msg: str = ""
     regenerate_record_id: Optional[int] = None
     sample_data: str = ""
-    sqlbot_name: str = "SQLBot"
+    sqlbot_name: str = "ZBot"
 
     def sql_sys_question(self, db_type: Union[str, DB], enable_query_limit: bool = True):
         templates: dict[str, str] = {}

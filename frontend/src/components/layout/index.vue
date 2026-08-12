@@ -4,7 +4,10 @@
       class="main-menu"
       :class="{ 'main-menu-sidebar': !topLayout, 'main-menu-topbar': topLayout }"
     >
-      <div class="logo">SQLBot</div>
+      <div class="logo">
+        <img :src="logoTiny" height="36" alt="ZBot" style="vertical-align: middle; margin-right: 8px;" />
+        <span>ZBot</span>
+      </div>
 
       <!-- <div v-if="!topLayout || !showSubmenu"
            :class="{ 'workspace-area': !topLayout, 'topbar-workspace-area': topLayout }">
@@ -170,6 +173,7 @@ import iconsystem from '@/assets/svg/system.svg'
 import icon_user from '@/assets/svg/icon_user.svg'
 import icon_ai from '@/assets/svg/icon_ai.svg'
 import { ArrowLeftBold } from '@element-plus/icons-vue'
+import logoTiny from '@/assets/logo_tiny.png'
 import { useCache } from '@/utils/useCache'
 import { useI18n } from 'vue-i18n'
 import LanguageSelector from '@/components/Language-selector/index.vue'

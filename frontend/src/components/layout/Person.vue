@@ -62,10 +62,6 @@ const languageList = computed(() => [
     name: '繁體中文',
     value: 'zh-TW',
   },
-  {
-    name: '한국인',
-    value: 'ko-KR',
-  },
 ])
 const popoverRef = ref()
 
@@ -86,7 +82,10 @@ const changeLanguage = (lang: string) => {
 }
 
 const openHelp = () => {
-  window.open(appearanceStore.getHelp || 'https://dataease.cn/sqlbot/', '_blank')
+  const helpUrl = appearanceStore.getHelp
+  if (helpUrl) {
+    window.open(helpUrl, '_blank')
+  }
 }
 
 const openPwd = () => {

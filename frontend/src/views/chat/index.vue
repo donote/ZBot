@@ -120,7 +120,7 @@
                   ><custom_small v-if="appearanceStore.themeColor !== 'default'"></custom_small>
                   <LOGO_fold v-else></LOGO_fold
                 ></el-icon>
-                <span>{{ appearanceStore.pc_welcome ?? '你好，我是 SQLBot' }}</span>
+                <span>{{ appearanceStore.pc_welcome ?? '你好，我是 ZBot' }}</span>
               </div>
               <div class="sub">
                 {{

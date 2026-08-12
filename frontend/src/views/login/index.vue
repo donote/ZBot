@@ -12,20 +12,11 @@
     class="login-container"
     :class="{ 'hide-login-container': showLoading }"
   >
-    <div v-if="showLoginImage" class="login-image-content">
-      <el-image class="login-image" fit="cover" :src="bg" />
-    </div>
     <div class="login-content">
       <div class="login-right">
         <div class="login-logo-icon">
-          <img v-if="loginBg" height="52" :src="loginBg" alt="" />
-          <el-icon v-else size="52"
-            ><custom_small v-if="appearanceStore.themeColor !== 'default'"></custom_small>
-            <LOGO_fold v-else></LOGO_fold
-          ></el-icon>
-          <span style="margin-left: 14px; font-size: 34px; font-weight: 900; color: #485559">{{
-            appearanceStore.name
-          }}</span>
+          <img height="52" :src="logoTiny" alt="ZBot" />
+          <span style="margin-left: 14px; font-size: 34px; font-weight: 900; color: #485559">ZBot</span>
         </div>
         <div v-if="appearanceStore.getShowSlogan" class="welcome">
           {{ appearanceStore.slogan ?? $t('common.intelligent_questioning_platform') }}
@@ -74,19 +65,17 @@
         </div>
       </div>
     </div>
+    <div class="login-copyright">版权所有 © 技术装备公司</div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, onMounted, nextTick } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { useI18n } from 'vue-i18n'
-import custom_small from '@/assets/svg/logo-custom_small.svg'
-import LOGO_fold from '@/assets/LOGO-fold.svg'
-import login_image from '@/assets/embedded/login_image.png'
+import logoTiny from '@/assets/logo_tiny.png'
 import { useAppearanceStoreWithOut } from '@/stores/appearance'
-import loginImage from '@/assets/blue/login-image_blue.png'
 import Handler from './xpack/Handler.vue'
 import { toLoginSuccess } from '@/utils/utils'
 import elementResizeDetectorMaker from 'element-resize-detector'
@@ -101,27 +90,12 @@ const loginForm = ref({
   password: '',
 })
 const activeName = ref('simple')
-
-// const isLdap = computed(() => activeName.value == 'ldap')
-const bg = computed(() => {
-  return appearanceStore.getBg || (appearanceStore.isBlue ? loginImage : login_image)
-})
-
-const loginBg = computed(() => {
-  return appearanceStore.getLogin
-})
-const loginContainerWidth = ref(0)
 const loginContainer = ref()
-const showLoginImage = computed<boolean>(() => {
-  return !(loginContainerWidth.value < 889)
-})
 
 onMounted(async () => {
   const erd = elementResizeDetectorMaker()
   erd.listenTo(loginContainer.value, () => {
-    nextTick(() => {
-      loginContainerWidth.value = loginContainer.value?.offsetWidth
-    })
+    nextTick(() => {})
   })
 })
 const rules = {
@@ -151,19 +125,19 @@ const switchTab = (name: string) => {
   width: 100vw;
   background-color: #fff;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  position: relative;
 
-  .login-image-content {
-    overflow: hidden;
-    height: 100%;
-    width: 40%;
-    min-width: 400px;
-    .login-image {
-      background-size: 100% 100%;
-      width: 100%;
-      height: 100%;
-    }
+  .login-copyright {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: #8f959e;
   }
 
   .login-content {

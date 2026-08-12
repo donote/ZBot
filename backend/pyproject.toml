@@ -95,6 +95,12 @@ torch = [
 ]
 
 [tool.uv]
+# Intel macOS (x86_64) has no wheels for torch>=2.3; pin for local Mac 二开
+override-dependencies = [
+    "torch==2.2.2 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "transformers==4.47.1 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "numpy==1.26.4 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
 conflicts = [
     [
         { extra = "cpu" },
